@@ -1,0 +1,17 @@
+- name: Create text file
+  hosts: webserver
+  vars: 
+    message: "Hello World!"
+
+  tasks: 
+   - name: Create an enmpty file
+     file: 
+       path: /home/ilma/Desktop/test.txt
+       state: touch
+       mode: '0644'
+   
+   - name: Write a message in a file
+     copy: 
+       content: "{{ message }}"
+       dest: /home/ilma/Desktop/test.txt
+       mode: '0644'
