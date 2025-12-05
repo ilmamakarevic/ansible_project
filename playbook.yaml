@@ -2,6 +2,8 @@
   hosts: webserver
   vars: 
     message: "Hello World!"
+  roles:
+    - install_mysql
 
   tasks: 
    - name: Create an enmpty file
@@ -15,3 +17,5 @@
        content: "{{ message }}"
        dest: /home/ilma/Desktop/test.txt
        mode: '0644'
+
+  

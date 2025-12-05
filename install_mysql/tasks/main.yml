@@ -1,0 +1,28 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for install_mysql
+
+- name: Install MySql
+  become: true
+  apt: 
+    name: mysql-server
+    state: present
+
+- name: Ensure MySql service is running
+  become: true
+  service: 
+    name: mysql
+    state: started
+
+- name: Install python3-mysqldb
+  become: true
+  apt: 
+    name: python3-mysqldb
+    state: present 
+
+- name: Adding mysql user
+  become: true
+  mysql_user: 
+    name: ilma
+    state: present
+
