@@ -1,0 +1,11 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for app
+
+- name: Show app info
+  debug: 
+    msg: "App {{ app_name }} will run on port {{ app_port }}"
+
+- name: Show database info for host
+  debug: 
+    msg: "Database {{ db_name }} will be created for user {{ db_user }}"

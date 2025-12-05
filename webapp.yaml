@@ -1,0 +1,5 @@
+- name: My Web App
+  hosts: webserver
+  become: true
+  roles: 
+    - app
