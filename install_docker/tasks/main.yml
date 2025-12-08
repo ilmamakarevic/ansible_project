@@ -1,0 +1,31 @@
+
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for install_docker
+
+- name: Installing docker
+  become: true
+  apt: 
+   name: docker.io
+   state: present
+   update_cache: yes
+
+- name: Install docker-compose
+  become: true
+  apt: 
+    name: docker-compose
+    state: present
+    update_cache: yes
+
+- name: Add user
+  become: true
+  user:
+    name: ilma
+    state: present
+
+- name: Enable docker service
+  become: true
+  service:
+    name: docker
+    enabled: yes
+    state: started

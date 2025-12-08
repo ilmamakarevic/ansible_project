@@ -4,6 +4,7 @@
     message: "Hello World!"
   roles:
     - install_mysql
+    - install_docker    
 
   tasks: 
    - name: Create an enmpty file
