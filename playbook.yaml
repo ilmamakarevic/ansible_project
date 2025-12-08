@@ -5,6 +5,7 @@
   roles:
     - install_mysql
     - install_docker    
+    - note_taking_app
 
   tasks: 
    - name: Create an enmpty file
